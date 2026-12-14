@@ -1,0 +1,10 @@
+{
+  "name": "erp-ba-kit-md2docx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "erp-ba-kit: chuyen tai lieu Markdown sang Word .docx",
+  "main": "md2docx.js",
+  "dependencies": {
+    "docx": "~9.16.2"
+  }
+}
