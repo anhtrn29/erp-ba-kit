@@ -6,6 +6,7 @@
   - Bảng Markdown → bảng Word (hàng tiêu đề tô màu, lặp lại khi sang trang); tiêu đề → Heading 1/2/3 (chèn được mục lục).
   - Sơ đồ ```mermaid``` → ảnh, vẽ bằng Microsoft Edge chạy ẩn (cần Internet để tải thư viện Mermaid).
     Không vẽ được → giữ mã Mermaid dạng khối chữ.
+  - Đầu trang ghi tiêu đề tài liệu; thêm -DraftLabel để ghi kèm "BẢN NHÁP" khi gửi bản chưa duyệt.
   - Khổ A4 ngang. File .md gốc không bị sửa; file .docx ghi cạnh file .md (cùng tên) hoặc theo -OutFile.
   - Lần chạy đầu tự cài thư viện "docx" (npm) vào scripts\md2docx\node_modules.
 
@@ -18,7 +19,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$Path,
   [string]$OutFile,
-  [switch]$Force
+  [switch]$Force,
+  [switch]$DraftLabel   # ghi kèm "BẢN NHÁP" ở đầu trang Word (mặc định không ghi)
 )
 $ErrorActionPreference = 'Stop'
 $tool = Join-Path $PSScriptRoot 'md2docx'
@@ -46,6 +48,8 @@ foreach ($f in $files) {
     if ((Get-Item -LiteralPath $out).LastWriteTime -ge $f.LastWriteTime) { Write-Host "Bo qua (da moi nhat): $out"; continue }
   }
   Write-Host "Dang chuyen: $($f.Name)"
-  node (Join-Path $tool 'md2docx.js') $f.FullName $out
+  $nodeArgs = @((Join-Path $tool 'md2docx.js'), $f.FullName, $out)
+  if ($DraftLabel) { $nodeArgs += '--draft-label' }
+  node @nodeArgs
   if ($LASTEXITCODE -ne 0) { Write-Warning "Loi khi chuyen $($f.Name)" }
 }

@@ -14,9 +14,11 @@ const {
   LevelFormat, BorderStyle, TableLayoutType,
 } = require('docx');
 
-const inMd = process.argv[2];
-if (!inMd || !fs.existsSync(inMd)) { console.error('Cach dung: node md2docx.js <file.md> [file.docx]'); process.exit(1); }
-const outDocx = process.argv[3] || inMd.replace(/\.md$/i, '') + '.docx';
+const args = process.argv.slice(2);
+const draftLabel = args.includes('--draft-label'); // ghi "BẢN NHÁP" ở đầu trang
+const [inMd, outArg] = args.filter((a) => !a.startsWith('--'));
+if (!inMd || !fs.existsSync(inMd)) { console.error('Cach dung: node md2docx.js <file.md> [file.docx] [--draft-label]'); process.exit(1); }
+const outDocx = outArg || inMd.replace(/\.md$/i, '') + '.docx';
 const lines = fs.readFileSync(inMd, 'utf8').replace(/^\uFEFF/, '').replace(/\r/g, '').split('\n');
 
 const FONT = 'Arial', CODE = 'Consolas';
@@ -223,7 +225,7 @@ const doc = new Document({
   ] }] },
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN } } },
-    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: /draft-/i.test(path.basename(inMd)) ? `${title} — BẢN NHÁP` : title, font: FONT, size: 16, color: '808080' })] })] }) },
+    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: draftLabel ?`${title} — BẢN NHÁP` : title, font: FONT, size: 16, color: '808080' })] })] }) },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: ['Trang ', PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES], font: FONT, size: 16, color: '808080' })] })] }) },
     children,
   }],

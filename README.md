@@ -1,10 +1,18 @@
 # ERP BA Kit for Claude Code
 
+[![Claude Code](https://img.shields.io/badge/Claude_Code-Skill_%2B_Agent-orange)](https://claude.com/claude-code)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-0f766e)](CHANGELOG.md)
+[![Output](https://img.shields.io/badge/Output-Vietnamese_Markdown_%2F_Word-green)](#1-what-the-kit-does)
+[![Controls](https://img.shields.io/badge/ERP_controls-170%2B-purple)](#2-module-coverage)
+
 A toolkit that lets **Claude Code** write and review ERP business-analysis documents in Vietnamese, using standard templates and checklists: **SRS, Use Cases, Change Request impact analysis, Workflows (Mermaid), Fit-Gap analysis, and document reviews**.
 
-The kit always reads the project's existing documents first (data dictionary, earlier SRS, meeting minutes…) and reuses their field names, status codes and error-code ranges. Output is always a **new draft file `draft-*.md`**; the project's original files are never modified.
+Each document is **complete and structured to standard**: screens and field validation, business rules, state transitions, error messages, permissions, acceptance criteria, and 100+ ERP control points (UoM, tolerance, 3-Way Match, concurrency, period close, Vietnam e-invoicing…). Every document is **self-checked against a 20-criterion QA checklist** before hand-off.
 
-> The kit produces a **first draft** for a Business Analyst to review, confirm the `[CẦN XÁC NHẬN]` (to be confirmed) points with Key Users, and only then release to developers. It does not replace the BA.
+The kit reads the project's existing documents first (data dictionary, earlier SRS, meeting minutes…) and reuses their field names, status codes and error-code ranges, so the output fits the project rather than a generic template.
+
+Results are saved as **new files prefixed `draft-`** next to the originals, ready for BA and Key User sign-off — the usual SRS review step. The prefix also powers the overwrite guard: the kit can create these files but **can never modify the project's original documents**.
 
 > **Language:** the templates, rules and generated documents are in Vietnamese; ERP terms (PR, PO, GRN, UoM, 3-Way Match…) stay in English.
 
@@ -22,6 +30,7 @@ The kit always reads the project's existing documents first (data dictionary, ea
 8. [Kit structure](#8-kit-structure)
 9. [Updates & feedback](#9-updates--feedback)
 10. [Known limitations](#10-known-limitations)
+11. [Acknowledgements](#acknowledgements) · [Author](#author) · [License](#license)
 
 ---
 
@@ -153,6 +162,8 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\erp-ba-kit\script
 powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\erp-ba-kit\scripts\md2docx.ps1" -Path "D:\DuAn\docs"
 ```
 
+The Word header shows the document title. Add `-DraftLabel` to also mark it "BẢN NHÁP" (draft) when sending a version that is not yet approved.
+
 ## 7. Document safety
 
 - The kit **never edits the project's original files**, even when told to "just fix it". To change an original, it gives a proposal table (Location | Current | Proposed | Reason) for you to apply yourself.
@@ -201,6 +212,22 @@ skills/erp-ba-kit/
 - Vietnamese regulations are not updated automatically: always confirm with the chief accountant, HR or an advisor.
 - Project documents are sent to Claude for processing: follow your company's AI usage policy.
 
----
+## Acknowledgements
 
-Reference sources are credited in [`skills/erp-ba-kit/references/sources.md`](skills/erp-ba-kit/references/sources.md).
+This kit builds on ideas from three open-source projects (all MIT-licensed), rewritten in Vietnamese and extended with ERP and Vietnam-specific controls:
+
+| Project | Ideas used |
+|---|---|
+| [phucnt-bazone-vietnam/use-case-writer](https://github.com/phucnt-bazone-vietnam/use-case-writer) — Phúc NT · BA Zone · Digital School | Use Case writing rules: one actor–one goal scope, verb + object naming, non-branching main flow, alternate-flow numbering, three-part exceptions, splitting techniques, anti-patterns |
+| [45ck/business-analysis-skills](https://github.com/45ck/business-analysis-skills) | Given/When/Then acceptance criteria, Goal → FR → AC → Design → Test traceability, FR/NFR/BR/constraint register, separating facts / inferences / assumptions, readiness quality gate |
+| [erphq/skills](https://github.com/erphq/skills) — ERP•AI | Three-layer master data, item/vendor status, cycle counting, costing methods, blanket POs, EDI integration, supply-chain KPIs |
+
+Details of what was taken and where it is applied: [`skills/erp-ba-kit/references/sources.md`](skills/erp-ba-kit/references/sources.md). If you redistribute the kit, keep these credits.
+
+## Author
+
+Maintained by [anhtrn29](https://github.com/anhtrn29). Feedback and Issues are welcome.
+
+## License
+
+[MIT](LICENSE) © 2026 anhtrn29
