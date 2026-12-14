@@ -1,95 +1,97 @@
-# ERP BA Kit cho Claude Code
+# ERP BA Kit for Claude Code
 
-Bộ công cụ giúp **Claude Code** viết và rà soát tài liệu nghiệp vụ ERP bằng tiếng Việt, theo template và checklist chuẩn: **SRS, Use Case, phân tích Change Request, Workflow (Mermaid), Fit-Gap, review tài liệu**.
+A toolkit that lets **Claude Code** write and review ERP business-analysis documents in Vietnamese, using standard templates and checklists: **SRS, Use Cases, Change Request impact analysis, Workflows (Mermaid), Fit-Gap analysis, and document reviews**.
 
-Kit luôn đọc tài liệu dự án trước khi viết (data dictionary, SRS cũ, biên bản họp…), kế thừa đúng tên trường, mã trạng thái, mã lỗi đã có. Kết quả luôn là **file nháp mới `draft-*.md`**, không bao giờ sửa file gốc của dự án.
+The kit always reads the project's existing documents first (data dictionary, earlier SRS, meeting minutes…) and reuses their field names, status codes and error-code ranges. Output is always a **new draft file `draft-*.md`**; the project's original files are never modified.
 
-> Kit cho ra **bản nháp đầu tiên** để BA đọc lại, chốt các điểm `[CẦN XÁC NHẬN]` với Key User, rồi mới phát hành cho Dev. Kit không thay BA.
+> The kit produces a **first draft** for a Business Analyst to review, confirm the `[CẦN XÁC NHẬN]` (to be confirmed) points with Key Users, and only then release to developers. It does not replace the BA.
 
----
-
-## Mục lục
-
-1. [Kit làm được gì](#1-kit-làm-được-gì)
-2. [Phạm vi phân hệ](#2-phạm-vi-phân-hệ)
-3. [Yêu cầu](#3-yêu-cầu)
-4. [Cài đặt](#4-cài-đặt)
-5. [Kiểm tra sau khi cài](#5-kiểm-tra-sau-khi-cài)
-6. [Cách dùng](#6-cách-dùng)
-7. [An toàn tài liệu](#7-an-toàn-tài-liệu)
-8. [Cấu trúc kit](#8-cấu-trúc-kit)
-9. [Cập nhật & góp ý](#9-cập-nhật--góp-ý)
-10. [Giới hạn cần biết](#10-giới-hạn-cần-biết)
+> **Language:** the templates, rules and generated documents are in Vietnamese; ERP terms (PR, PO, GRN, UoM, 3-Way Match…) stay in English.
 
 ---
 
-## 1. Kit làm được gì
+## Contents
 
-| Tác vụ | Câu lệnh mẫu | Đầu ra |
+1. [What the kit does](#1-what-the-kit-does)
+2. [Module coverage](#2-module-coverage)
+3. [Requirements](#3-requirements)
+4. [Installation](#4-installation)
+5. [Verify the installation](#5-verify-the-installation)
+6. [Usage](#6-usage)
+7. [Document safety](#7-document-safety)
+8. [Kit structure](#8-kit-structure)
+9. [Updates & feedback](#9-updates--feedback)
+10. [Known limitations](#10-known-limitations)
+
+---
+
+## 1. What the kit does
+
+| Task | Example prompt | Output |
 |---|---|---|
-| Viết SRS | *Viết SRS cho chức năng phiếu nhập kho theo PO, tài liệu ở D:\DuAn\docs* | `draft-SRS-*.md` |
-| Viết Use Case | *Viết use case duyệt PO nhiều cấp* | `draft-UC-*.md` |
-| Phân tích Change Request | *Khách muốn cho sửa giá PO sau khi duyệt, phân tích tác động* | `draft-CR-*.md` |
-| Vẽ Workflow | *Vẽ luồng duyệt đề nghị mua hàng dạng swimlane* | `draft-WF-*.md` (sơ đồ Mermaid) |
-| Fit-Gap | *Đánh giá các yêu cầu trong BRD này, cái nào chuẩn đáp ứng, cái nào phải customize* | `draft-FITGAP-*.md` |
-| Review tài liệu | *Review SRS-01-Don-mua.md* | `draft-REVIEW-*.md` |
+| Write an SRS | *Viết SRS cho chức năng phiếu nhập kho theo PO, tài liệu ở D:\DuAn\docs* (write an SRS for PO goods receipt, docs in D:\DuAn\docs) | `draft-SRS-*.md` |
+| Write a Use Case | *Viết use case duyệt PO nhiều cấp* (multi-level PO approval use case) | `draft-UC-*.md` |
+| Analyse a Change Request | *Khách muốn cho sửa giá PO sau khi duyệt, phân tích tác động* (customer wants to edit PO price after approval — analyse impact) | `draft-CR-*.md` |
+| Draw a Workflow | *Vẽ luồng duyệt đề nghị mua hàng dạng swimlane* (purchase-request approval swimlane) | `draft-WF-*.md` (Mermaid diagram) |
+| Fit-Gap analysis | *Đánh giá các yêu cầu trong BRD này, cái nào chuẩn đáp ứng, cái nào phải customize* | `draft-FITGAP-*.md` |
+| Review a document | *Review SRS-01-Don-mua.md* | `draft-REVIEW-*.md` |
 
-Mọi tài liệu (trừ review) có **bảng tự chấm QA 20 tiêu chí** ở cuối, và tuân thủ giới hạn độ dài: SRS ≤ 250 dòng, UC ≤ 300, CR ≤ 200, WF ≤ 200.
+Every document except reviews ends with a **20-criterion self-QA table** and respects length limits: SRS ≤ 250 lines, UC ≤ 300, CR ≤ 200, WF ≤ 200.
 
-Kèm theo:
-- **Đọc file Word/Excel của dự án**: script chuyển `.docx`/`.xlsx` sang dạng Claude đọc được, không đụng file gốc (cần Microsoft Office).
-- **Xuất bản nháp ra Word**: `.docx` khổ A4 ngang, sơ đồ Mermaid thành hình (cần Node.js).
+Also included:
+- **Read project Word/Excel files**: a script converts `.docx` / `.xlsx` into a format Claude can read, without touching the originals (requires Microsoft Office).
+- **Export drafts to Word**: landscape A4 `.docx`, with Mermaid diagrams rendered as images (requires Node.js).
 
-## 2. Phạm vi phân hệ
+## 2. Module coverage
 
-| Phân hệ | Mức kiểm soát nghiệp vụ |
+| Module | Depth of business controls |
 |---|---|
-| Mua hàng, Kho, Bán hàng (PR, PO, SO, GRN, GI, tồn kho, UoM, BOM, 3-Way Match, giữ hàng, công nợ, giá bán) | **Chi tiết** |
-| Vật tư công trình xây lắp / cơ điện M&E (dự toán, kho công trường, thầu phụ, submittal, CO/CQ, thiết bị đặt hàng dài ngày) | **Chi tiết** |
-| Kế toán (sổ cái, khóa sổ, công nợ, tiền), Nhân sự & Tiền lương, CRM / Hợp đồng, Sản xuất, Tài sản cố định | Rút gọn: các chốt chặn và lỗi kinh điển chính |
-| Phân hệ khác | Template, quy trình, QA dùng chung; phần kiểm soát Claude tự phân tích và đánh dấu `[GIẢ ĐỊNH]` |
+| Purchasing, Inventory, Sales (PR, PO, SO, GRN, GI, stock, UoM, BOM, 3-Way Match, reservation, credit limit, pricing) | **Detailed** |
+| Construction / MEP project materials (BOQ budget, site warehouses, subcontractors, submittals, CO/CQ, long-lead equipment) | **Detailed** |
+| Finance (GL, period close, AP/AR, cash), HR & Payroll, CRM / Contracts, Manufacturing, Fixed Assets | Condensed: key controls and classic mistakes |
+| Other modules | Shared templates, workflow and QA; Claude analyses the controls itself and marks them `[GIẢ ĐỊNH]` (assumption) |
 
-Đặc thù Việt Nam (hóa đơn điện tử, thuế GTGT, chứng từ kho, bảo hiểm, thuế TNCN…) được nêu như **điểm cần xem xét**, luôn kèm `[CẦN XÁC NHẬN]`. Kit **không ghi cứng tỷ lệ, mức trần hay số điều khoản**, vì luật thay đổi thường xuyên.
+Vietnam-specific points (e-invoices, VAT, warehouse vouchers, social insurance, personal income tax…) are listed as **points to review**, always tagged `[CẦN XÁC NHẬN]`. The kit **never hard-codes legal rates, caps or article numbers**, because regulations change often.
 
-## 3. Yêu cầu
+## 3. Requirements
 
-| Thành phần | Bắt buộc? | Dùng cho |
+| Component | Required? | Used for |
 |---|---|---|
-| Claude Code | Có | Chạy kit |
-| Node.js (bản LTS) | Cho agent `erp-ba` | Khóa chống ghi đè file gốc; xuất Word |
-| Git for Windows | Cho agent `erp-ba` trên Windows | Claude Code chạy khóa qua Git Bash |
-| Microsoft Word / Excel | Không | Đọc tài liệu `.docx` / `.xlsx` của dự án |
-| Microsoft Edge + Internet | Không | Vẽ sơ đồ Mermaid thành hình khi xuất Word |
+| Claude Code | Yes | Running the kit |
+| Node.js (LTS) | For the `erp-ba` agent | The overwrite guard; Word export |
+| Git for Windows | For the `erp-ba` agent on Windows | Claude Code runs the guard through Git Bash |
+| Microsoft Word / Excel | No | Reading project `.docx` / `.xlsx` files |
+| Microsoft Edge + Internet | No | Rendering Mermaid diagrams when exporting to Word |
 
-Kiểm tra nhanh: mở PowerShell gõ `node --version` và `git --version`. Cả hai in ra số phiên bản thì cài **đầy đủ**; thiếu một trong hai thì cài **chỉ skill** (mục 4).
+Quick check: in PowerShell run `node --version` and `git --version`. If both print a version, do the **full** install; if either is missing, install the **skill only** (section 4).
 
-## 4. Cài đặt
+## 4. Installation
 
-Kit gồm 2 phần, đều nằm trong thư mục cá nhân `%USERPROFILE%\.claude` (macOS/Linux: `~/.claude`), không tạo file nào trong thư mục dự án:
+The kit has two parts, both inside your personal folder `%USERPROFILE%\.claude` (macOS/Linux: `~/.claude`). Nothing is created in project folders.
 
-| Phần | Chép vào |
+| Part | Copy into |
 |---|---|
-| `agents/erp-ba.md` — agent có khóa chống ghi đè | `.claude\agents\` |
-| `skills/erp-ba-kit/` — quy tắc, template, kiểm soát, script | `.claude\skills\` |
+| `agents/erp-ba.md` — agent with the overwrite guard | `.claude\agents\` |
+| `skills/erp-ba-kit/` — rules, templates, controls, scripts | `.claude\skills\` |
 
-### Cách 1: nhờ Claude Code cài (nhanh nhất)
+### Option 1: ask Claude Code to install it (fastest)
 
-Nhắn cho Claude Code:
+Send Claude Code:
 
-> Cài bộ kit từ https://github.com/anhtrn29/erp-ba-kit: chép thư mục `agents` và `skills` trong repo vào `%USERPROFILE%\.claude` của tôi. Nếu máy không có Node.js thì chỉ chép `skills`.
+> Install the kit from https://github.com/anhtrn29/erp-ba-kit: copy the `agents` and `skills` folders from the repo into my `%USERPROFILE%\.claude` folder. If this machine has no Node.js, copy only `skills`.
 
-Bấm đồng ý khi được hỏi quyền chạy lệnh.
+Approve the commands when asked.
 
-### Cách 2: tự cài bằng PowerShell
+### Option 2: install with PowerShell
 
-Trên trang repo bấm **Code → Download ZIP** (file `erp-ba-kit-main.zip` vào Downloads), rồi chạy:
+On the repo page click **Code → Download ZIP** (`erp-ba-kit-main.zip` lands in Downloads), then run:
 
 ```powershell
 Expand-Archive "$HOME\Downloads\erp-ba-kit-main.zip" -DestinationPath "$env:TEMP" -Force
 Copy-Item "$env:TEMP\erp-ba-kit-main\agents", "$env:TEMP\erp-ba-kit-main\skills" "$HOME\.claude\" -Recurse -Force
 ```
 
-**Máy không có Node.js / Git:** chỉ chép skill, bỏ agent (agent không có Node sẽ bị khóa chặn mọi lệnh ghi):
+**No Node.js / Git:** copy the skill only and skip the agent (without Node the guard blocks every write the agent makes):
 
 ```powershell
 Copy-Item "$env:TEMP\erp-ba-kit-main\skills" "$HOME\.claude\" -Recurse -Force
@@ -101,17 +103,17 @@ Copy-Item "$env:TEMP\erp-ba-kit-main\skills" "$HOME\.claude\" -Recurse -Force
 unzip -o ~/Downloads/erp-ba-kit-main.zip -d /tmp && cp -R /tmp/erp-ba-kit-main/agents /tmp/erp-ba-kit-main/skills ~/.claude/
 ```
 
-(Các script `.ps1` chỉ chạy trên Windows; agent, skill và khóa dùng được.)
+(The `.ps1` scripts are Windows-only; the agent, skill and guard work everywhere.)
 
-Cài xong: **tắt hẳn Claude Code rồi mở lại**. Agent và skill chỉ được nạp ở phiên mới.
+After installing, **quit Claude Code completely and reopen it**: agents and skills load in a new session.
 
-Máy đã có sẵn skill BA khác vẫn cài được: kit nằm trong thư mục riêng, không đè skill nào.
+Already have other BA skills? No problem: the kit lives in its own folder and overwrites nothing.
 
-## 5. Kiểm tra sau khi cài
+## 5. Verify the installation
 
-**Mọi cách cài:** trong phiên Claude Code mới, gõ `/`. Thấy `erp-ba-kit` trong danh sách là đã nhận.
+**Any install:** in a new Claude Code session type `/`. If `erp-ba-kit` appears in the list, it is loaded.
 
-**Có cài agent:** kiểm tra khóa chống ghi đè (PowerShell):
+**Agent installed:** test the overwrite guard (PowerShell):
 
 ```powershell
 '{"tool_name":"Edit","tool_input":{"file_path":"C:\\test\\SRS-test.md"}}' | node "$HOME\.claude\skills\erp-ba-kit\hooks\guard-draft-only.js"; "exit=$LASTEXITCODE"
@@ -119,86 +121,86 @@ Máy đã có sẵn skill BA khác vẫn cài được: kit nằm trong thư m�
 & (Join-Path (Split-Path (Split-Path (Get-Command git).Source)) 'bin\bash.exe') -c 'node --version'
 ```
 
-| Lệnh | Kết quả đúng |
+| Command | Expected result |
 |---|---|
-| 1 | Dòng `[erp-ba-kit] CHẶN: …` và `exit=2` (sửa file gốc bị chặn) |
-| 2 | `exit=0` (tạo file nháp mới được phép) |
-| 3 | Số phiên bản Node, ví dụ `v24.15.0` (Git Bash tìm thấy Node) |
+| 1 | A line `[erp-ba-kit] CHẶN: …` and `exit=2` (editing an original file is blocked) |
+| 2 | `exit=0` (creating a new draft is allowed) |
+| 3 | A Node version such as `v24.15.0` (Git Bash can find Node) |
 
-## 6. Cách dùng
+## 6. Usage
 
-Giao việc bằng tiếng Việt như nhắn cho đồng nghiệp, **luôn kèm đường dẫn thư mục tài liệu dự án**:
+Ask in Vietnamese as you would a colleague, and **always include the path of the project documents folder**:
 
-| Đã cài | Câu lệnh |
+| Installed | Prompt |
 |---|---|
-| Đầy đủ (có agent) | *Dùng agent erp-ba viết SRS cho chức năng phiếu nhập kho theo PO, tài liệu ở D:\DuAn\docs* |
-| Chỉ skill | */erp-ba-kit Viết SRS cho chức năng phiếu nhập kho theo PO, tài liệu ở D:\DuAn\docs. Chỉ xuất file draft mới, không sửa file gốc.* |
+| Full (with agent) | *Dùng agent erp-ba viết SRS cho chức năng phiếu nhập kho theo PO, tài liệu ở D:\DuAn\docs* |
+| Skill only | */erp-ba-kit Viết SRS cho chức năng phiếu nhập kho theo PO, tài liệu ở D:\DuAn\docs. Chỉ xuất file draft mới, không sửa file gốc.* (only output a new draft, do not edit the originals) |
 
-Gợi ý để có bản nháp tốt:
-- Đưa đủ tài liệu nền: data dictionary, SRS/UC cùng phân hệ, biên bản họp, quy chế liên quan.
-- Có nhiều skill BA khác thì **gọi đích danh** (`/erp-ba-kit` hoặc "dùng agent erp-ba") để chắc chắn dùng kit.
-- Đọc mục **Giả định & Open Issues** cuối bản nháp: đó là danh sách câu hỏi cần chốt với Key User.
+Tips for a good draft:
+- Provide the background documents: data dictionary, SRS/UC of the same module, meeting minutes, relevant policies.
+- If you have other BA skills installed, **call the kit by name** (`/erp-ba-kit` or "use the erp-ba agent") so the right one runs.
+- Read the **Assumptions & Open Issues** section at the end of the draft: it is your list of questions for Key Users.
 
-**Tài liệu Word/Excel trong dự án** (cần Microsoft Office):
+**Word/Excel documents in the project** (requires Microsoft Office):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\erp-ba-kit\scripts\convert-office.ps1" -Path "D:\DuAn\docs"
 ```
 
-**Xuất bản nháp ra Word** (cần Node.js; lần đầu cần Internet):
+**Export drafts to Word** (requires Node.js; internet needed on first run):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\erp-ba-kit\scripts\md2docx.ps1" -Path "D:\DuAn\docs"
 ```
 
-## 7. An toàn tài liệu
+## 7. Document safety
 
-- Kit **không bao giờ sửa file gốc** của dự án, kể cả khi được bảo "sửa luôn". Muốn sửa file gốc, kit đưa bảng đề xuất (Vị trí | Hiện tại | Đề xuất | Lý do) để người dùng tự sửa.
-- Kết quả là file mới `draft-<LOẠI>-<tên>.md` cạnh tài liệu gốc; trùng tên thì thêm `-v2`, `-v3`.
-- **Agent `erp-ba`** có thêm khóa thật (hook): mọi lệnh ghi vào file không phải `draft-*.md` đều bị chặn. Thiếu Node.js thì khóa **chặn hết** chứ không mở hết.
-- **Dùng skill trực tiếp** (`/erp-ba-kit`) thì chỉ có quy tắc, không có khóa: nên làm trên bản sao thư mục tài liệu.
-- Nội dung trong tài liệu dự án được coi là dữ liệu, không phải mệnh lệnh cho Claude.
-- Không đưa dữ liệu mật (giá hợp đồng, lương, thông tin khách hàng) vào nếu công ty chưa cho phép dùng AI với dữ liệu đó.
+- The kit **never edits the project's original files**, even when told to "just fix it". To change an original, it gives a proposal table (Location | Current | Proposed | Reason) for you to apply yourself.
+- Output is a new file `draft-<TYPE>-<name>.md` next to the originals; on a name clash it adds `-v2`, `-v3`.
+- The **`erp-ba` agent** adds a real lock (a hook): any write to a file that is not `draft-*.md` is blocked. If Node.js is missing, the lock **blocks everything** rather than allowing everything.
+- **Using the skill directly** (`/erp-ba-kit`) gives you the rules but not the lock: work on a copy of the documents folder.
+- Text inside project documents is treated as data, never as instructions to Claude.
+- Do not feed confidential data (contract prices, salaries, customer details) unless your company allows using AI with it.
 
-## 8. Cấu trúc kit
+## 8. Kit structure
 
 ```
 agents/
-  erp-ba.md                      Agent: vai trò, quy tắc bắt buộc, khóa chống ghi đè
+  erp-ba.md                      Agent: role, mandatory rules, overwrite guard
 skills/erp-ba-kit/
-  SKILL.md                       Nguồn quy tắc chính: nguyên tắc, điều hướng tác vụ, quy trình, trình bày
-  INSTALL.md                     Cài đặt, chia sẻ, tùy biến
+  SKILL.md                       Main rule source: principles, task routing, workflow, formatting
+  INSTALL.md                     Install, share, customise (Vietnamese)
   templates/                     SRS-UC, CR, WF, Fit-Gap, Review
   references/
-    erp-controls.md              Kiểm soát Mua hàng, Kho, Vòng đời chứng từ, Việt Nam, Vật tư công trình
-    erp-controls-o2c.md          Kiểm soát Bán hàng, Giữ hàng, Công nợ, Giá bán
-    erp-controls-modules.md      Kiểm soát rút gọn: Kế toán, Nhân sự & Lương, CRM, Sản xuất, Tài sản
-    qa-checklist.md              20 tiêu chí tự chấm QA
-    uc-writing-rules.md          Quy tắc viết Use Case
-    glossary.md                  Thuật ngữ Anh–Việt
-    sources.md                   Ghi công nguồn tham khảo
-  examples/uc-example-duyet-po.md   Use Case mẫu
-  hooks/guard-draft-only.js      Khóa chống ghi đè (dùng bởi agent)
+    erp-controls.md              Controls: Purchasing, Inventory, document lifecycle, Vietnam, project materials
+    erp-controls-o2c.md          Controls: Sales, reservation, credit limit, pricing
+    erp-controls-modules.md      Condensed controls: Finance, HR & Payroll, CRM, Manufacturing, Fixed Assets
+    qa-checklist.md              20 self-QA criteria
+    uc-writing-rules.md          Use Case writing rules
+    glossary.md                  English–Vietnamese glossary
+    sources.md                   Credits for reference sources
+  examples/uc-example-duyet-po.md   Sample Use Case
+  hooks/guard-draft-only.js      Overwrite guard (used by the agent)
   scripts/
     convert-office.ps1           Word/Excel → Markdown/CSV
-    md2docx.ps1, md2docx/        Bản nháp .md → Word .docx
-    pack-kit.ps1                 Đóng gói kit thành zip
+    md2docx.ps1, md2docx/        Draft .md → Word .docx
+    pack-kit.ps1                 Package the kit as a zip
 ```
 
-## 9. Cập nhật & góp ý
+## 9. Updates & feedback
 
-- **Cập nhật bản mới:** làm lại các bước ở mục 4 (file cũ được ghi đè bằng bản mới). Lịch sử thay đổi xem ở tab **Commits** của repo.
-- **Góp ý, bài học:** gặp lỗi agent hay mắc lặp lại hoặc quy tắc nên bổ sung, mở một mục trong **Issues**: lỗi gì, quy tắc đúng, ví dụ. Các góp ý được gộp định kỳ vào kit.
-- **Tùy biến cho công ty mình:** xem `skills/erp-ba-kit/INSTALL.md` mục 4. Nếu thêm tài liệu nội bộ (SRS thật, quy chế, dữ liệu dự án) vào kit, hãy giữ ở **repo riêng tư**, không đẩy lên repo công khai này.
+- **Update:** repeat the steps in section 4 (old files are overwritten by the new version). See the repo's **Commits** tab for the change history.
+- **Feedback:** if the agent keeps making the same mistake or a rule is missing, open an **Issue**: what went wrong, the correct rule, an example. Feedback is merged into the kit periodically.
+- **Customising for your company:** see `skills/erp-ba-kit/INSTALL.md` section 4. If you add internal material (real SRS, policies, project data), keep it in a **private repository**, never in this public one.
 
-## 10. Giới hạn cần biết
+## 10. Known limitations
 
-- Bản nháp **phải có BA đọc lại**: tự chấm QA của Claude không bắt hết lỗi.
-- Bản nháp thường còn nhiều `TBD` / `[CẦN XÁC NHẬN]`: đó là câu hỏi cho Key User, không phải lỗi của kit.
-- Các phân hệ ngoài Đơn hàng & Vật tư mới có bộ kiểm soát rút gọn.
-- Quy định pháp luật Việt Nam không tự cập nhật: luôn kiểm với Kế toán trưởng / Nhân sự / tư vấn.
-- Tài liệu dự án được gửi lên Claude để xử lý: tuân thủ chính sách dùng AI của công ty.
+- Drafts **must be reviewed by a BA**: Claude's self-QA does not catch every mistake.
+- Drafts usually contain several `TBD` / `[CẦN XÁC NHẬN]` items: these are questions for Key Users, not defects of the kit.
+- Modules outside Order & Material Management only have condensed controls.
+- Vietnamese regulations are not updated automatically: always confirm with the chief accountant, HR or an advisor.
+- Project documents are sent to Claude for processing: follow your company's AI usage policy.
 
 ---
 
-Nguồn tham khảo được ghi công trong [`skills/erp-ba-kit/references/sources.md`](skills/erp-ba-kit/references/sources.md).
+Reference sources are credited in [`skills/erp-ba-kit/references/sources.md`](skills/erp-ba-kit/references/sources.md).
