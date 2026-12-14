@@ -25,10 +25,12 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 $item = Get-Item -LiteralPath $Path
 if ($item.PSIsContainer) {
   $root = $item.FullName
-  $files = Get-ChildItem -LiteralPath $root -Recurse -File -Include *.docx, *.doc, *.xlsx, *.xlsm, *.xls |
-    Where-Object { $_.Name -notlike '~$*' -and $_.FullName -notlike '*\_erp-ba-converted\*' }
+  # Lọc theo đuôi bằng Where-Object: trên Windows PowerShell 5.1, -Include bị bỏ qua khi dùng với -LiteralPath
+  $files = @(Get-ChildItem -LiteralPath $root -Recurse -File |
+    Where-Object { $_.Extension -match '^\.(docx?|xlsx|xlsm|xls)$' -and $_.Name -notlike '~$*' -and $_.FullName -notlike '*\_erp-ba-converted\*' })
 } else {
   $root = $item.DirectoryName
+  if ($item.Extension -notmatch '^\.(docx?|xlsx|xlsm|xls)$') { Write-Error "Chi ho tro .docx/.doc/.xlsx/.xlsm/.xls: $($item.Name)"; exit 1 }
   $files = @($item)
 }
 if (-not $OutDir) { $OutDir = Join-Path $root '_erp-ba-converted' }

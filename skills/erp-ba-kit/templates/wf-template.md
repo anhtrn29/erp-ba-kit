@@ -2,6 +2,7 @@
 
 > Hướng dẫn: Sơ đồ dùng Mermaid. Mỗi swimlane = 1 vai trò/phòng ban cụ thể. Mã trạng thái kế thừa từ tài liệu dự án; mã mới đánh dấu `[MỚI]`.
 > Đối chiếu `references/erp-controls.md` mục 4 (Vòng đời chứng từ & Audit Trail).
+> Ví dụ trong mẫu (PO, Amendment, P2P-10, KPI NCC) là của Mua hàng — **thay hoàn toàn** bằng chứng từ, kiểm soát và KPI của phân hệ đang viết.
 
 ## 0. Thông tin tài liệu
 
@@ -9,9 +10,9 @@
 |---|---|
 | Mã WF | WF-<MODULE>-<NN> |
 | Chứng từ chính | <PR / PO / SO / GRN / GI …> |
-| Phạm vi | Bắt đầu: <sự kiện> → Kết thúc: <sự kiện> |
+| Phạm vi | Bắt đầu: <sự kiện> → Kết thúc: <sự kiện> · **Trong:** <đơn vị, loại chứng từ> · **Ngoài:** <những gì không thuộc quy trình> |
 | UC liên quan | UC-xx-yy, … |
-| Phiên bản / Ngày / Người viết | |
+| Phiên bản tài liệu | v0.1 – <ngày> – <người soạn> – Bản đầu |
 | Tài liệu đối chiếu | <Danh sách file dự án đã đọc: Data Dictionary, SRS, WF…; file chưa đọc được ghi rõ> |
 
 ## 1. Vai trò tham gia (Swimlane)
@@ -108,12 +109,24 @@ stateDiagram-v2
 
 | Thao tác \ Trạng thái | DRAFT | PENDING_APPROVAL | APPROVED | PARTIALLY_RECEIVED | COMPLETED | CLOSED | CANCELLED |
 |---|---|---|---|---|---|---|---|
-| Sửa toàn bộ | ✔ | | | | | | |
-| Amendment | | | ✔ | ✔ (giới hạn) | | | |
-| Lập GRN | | | ✔ | ✔ | | | |
-| Hủy | ✔ | | ✔ | | | | |
-| Short Close | | | | ✔ | | | |
-| In | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | |
+| Sửa toàn bộ | Có | | | | | | |
+| Amendment | | | Có | Có (giới hạn) | | | |
+| Lập GRN | | | Có | Có | | | |
+| Hủy | Có | | Có | | | | |
+| Short Close | | | | Có | | | |
+| In | Có | Có | Có | Có | Có | Có | |
+
+## 6a. Business Rules & Phân quyền
+
+| Mã BR | Điều kiện | Hành động của hệ thống | Mã thông báo |
+|---|---|---|---|
+| | | | |
+
+| Vai trò | Xem | Tạo | Sửa | Duyệt | Hủy | Phạm vi dữ liệu |
+|---|---|---|---|---|---|---|
+| | | | | | | <chi nhánh / phòng ban / bản thân> |
+
+SoD: người tạo ≠ người duyệt; <các cặp vai trò không được kiêm nhiệm>.
 
 ## 7. Ngoại lệ & xử lý đồng thời
 - Hai người duyệt cùng lúc → chỉ giao dịch đầu tiên thành công (kiểm tra trạng thái khi lưu, DOC-03).

@@ -5,10 +5,10 @@ Chạy checklist này cho **mọi** tài liệu (SRS, UC, CR, WF) trước khi b
 **Cách chấm (nghiêm, có bằng chứng):**
 - Chấm như một reviewer khó tính đọc tài liệu của **người khác**, không phải tự khen bài mình.
 - Với mỗi mục, **rà lại tài liệu thật sự** (đếm mã, đối chiếu bảng) trước khi chấm — không chấm theo trí nhớ lúc viết.
-- **Đạt** chỉ khi không tìm thấy vi phạm nào; có **một** vi phạm → **Một phần**, ghi rõ vi phạm ở cột Ghi chú; vi phạm ở mục [C] mà chưa sửa → **Chưa đạt**.
+- **Đạt** chỉ khi không tìm thấy vi phạm nào; có **một** vi phạm → **Một phần**, ghi rõ vi phạm ở cột Ghi chú; vi phạm ở mục [C] mà chưa sửa → **Chưa đạt**. Tài liệu **hoàn toàn không có** nội dung mà mục yêu cầu → **Chưa đạt** ở mọi mức [C]/[M]/[m].
 - **Nội dung còn để ngỏ không được tính là Đạt:** nếu một phần nội dung mà mục kiểm tra yêu cầu đang nằm ở TBD/Open Issue, `[GIẢ ĐỊNH]` chưa chốt, hoặc ghi "chi tiết TBD" → tối đa **Một phần**, ghi rõ mã TBD ở cột Ghi chú. VD: #17 yêu cầu quy tắc Amendment, mà Amendment đang là TBD-5 → #17 Một phần. Đạt chỉ khi tài liệu tự trả lời đủ, không phải chờ ai.
-- Phát hiện vi phạm sửa được ngay (VD mã lỗi dùng cho 2 điều kiện, thiếu thông báo) → **sửa trong bản nháp rồi mới chấm**, không chỉ ghi nhận.
-- Kiểm tra nhanh bắt buộc trước khi chấm: (a) danh sách mã thông báo không có mã nào mô tả 2 điều kiện; (b) mọi mã BR/ERR được tham chiếu đều có định nghĩa; (c) không còn placeholder `<...>`; (d) với SRS/UC: mục Tóm tắt cho Key User có mặt và ≤ ~1 trang; (e) **đếm số dòng** tài liệu (không tính bảng QA cuối): SRS > 250, UC > 300, CR > 200, WF > 200 → phải cắt gọn theo SKILL.md mục 4 rồi đếm lại; vẫn vượt thì #20 tối đa **Một phần** và ghi số dòng thực tế.
+- Phát hiện vi phạm sửa được ngay (VD mã lỗi dùng cho 2 điều kiện, thiếu thông báo) → **sửa trong bản nháp rồi mới chấm**, không chỉ ghi nhận. Khi **Review**: không sửa tài liệu được review, chỉ ghi nhận vi phạm và đề xuất.
+- Kiểm tra nhanh bắt buộc trước khi chấm: (a) danh sách mã thông báo không có mã nào mô tả 2 điều kiện; (b) mọi mã BR/ERR được tham chiếu đều có định nghĩa; (c) không còn placeholder `<...>`; (d) với SRS/UC: mục Tóm tắt cho Key User có mặt và ≤ ~1 trang; (e) **đếm số dòng** tài liệu (không tính từ tiêu đề "Kết quả tự kiểm QA" trở xuống): SRS > 250, UC > 300, CR > 200, WF > 200, Fit-Gap > 200, Review > 200 → phải cắt gọn theo SKILL.md mục 4 rồi đếm lại; vẫn vượt thì #20 tối đa **Một phần** và ghi số dòng thực tế.
 - Tài liệu không phải SRS/UC: chỉ chấm các mục có trong bảng **Áp dụng theo loại tài liệu** bên dưới; mục khác ghi `N/A`.
 
 **Áp dụng theo loại tài liệu**
@@ -17,10 +17,10 @@ Chạy checklist này cho **mọi** tài liệu (SRS, UC, CR, WF) trước khi b
 |---|---|---|
 | UC | 1–20 | Đầy đủ |
 | SRS (chế độ rút gọn) | 1–20 | #5 chấm trên bảng Vai trò; #8, #9 chấm trên "Mô tả xử lý"; #13 neo ngoại lệ theo nút/xử lý thay cho số bước |
-| CR | 1–4, 12, 16, 17, 18, 19, 20 | Thêm: phân tích tác động dữ liệu cũ & chứng từ đang mở |
-| WF | 1, 2, 5, 9, 17, 19, 20 | #5 chấm trên vai trò swimlane |
-| Fit-Gap | 1–3, 18, 20 | |
-| Review | Không chấm | Bản thân Review dùng checklist này để chấm tài liệu được review |
+| CR | 1–4, 10–13, 16–20 | #10, #11, #13 chấm trên mục 3.2–3.4 khi CR đổi logic/màn hình (chỉ đổi báo cáo/form in → N/A). Thêm: phân tích tác động dữ liệu cũ & chứng từ đang mở |
+| WF | 1, 2, 5, 9, 17, 19, 20 | #5 chấm trên vai trò swimlane (lane "Hệ thống ERP" cho tác vụ tự động là hợp lệ); #9 chấm trên nhánh của sơ đồ: trả về/từ chối, quá SLA, hủy, và nhánh nghiệp vụ đặc thù của quy trình — mục UoM/lô chỉ áp khi quy trình có vật tư |
+| Fit-Gap | 1–3, 18, 20 | #3 chấm trên kết luận Standard First của từng yêu cầu; kết luận tạm kèm phương án dự phòng do chưa biết ERP → Một phần (chờ Key User) |
+| Review | 1–20 (chấm **tài liệu được review**) | Không tự chấm bản review; dùng 20 mục này làm khung đánh giá tài liệu được review |
 
 Mức độ: **[C]** Critical — chưa đạt thì không bàn giao · **[M]** Major — phải có kế hoạch xử lý · **[m]** Minor
 
@@ -68,7 +68,7 @@ Mức độ: **[C]** Critical — chưa đạt thì không bàn giao · **[M]** 
 
 | # | Mức | Điểm kiểm tra |
 |---|---|---|
-| 19 | [C] | **Ma trận phân quyền**: vai trò × hành động (Xem/Tạo/Sửa/Xóa/Duyệt/Hủy/In/Xuất) có phạm vi dữ liệu (chi nhánh/kho/phòng ban); tuân thủ phân tách nhiệm vụ (SoD) — người tạo ≠ người duyệt. |
+| 19 | [C] | **Ma trận phân quyền**: vai trò × hành động (Xem/Tạo/Sửa/Xóa/Duyệt/Hủy/In/Xuất) có phạm vi dữ liệu (chi nhánh/kho/phòng ban); tuân thủ phân tách nhiệm vụ (SoD) — người tạo ≠ người duyệt. CR/yêu cầu **cố ý nới SoD**: Đạt khi tài liệu nêu rõ rủi ro, kiểm soát bù và người có thẩm quyền chấp thuận rủi ro (hoặc khuyến nghị không làm kèm phương án thay thế). |
 | 20 | [m] | **Hoàn thiện**: độ dài trong giới hạn (kiểm tra nhanh (e)); sơ đồ Mermaid render được, không còn placeholder `<...>` chưa điền, có mục Giả định & Open Issues, lịch sử phiên bản tài liệu. |
 
 ---
@@ -80,12 +80,12 @@ Mức độ: **[C]** Critical — chưa đạt thì không bàn giao · **[M]** 
 
 | # | Điểm kiểm tra | Mức | Kết quả | Ghi chú |
 |---|---|---|---|---|
-| 1 | Scope rõ ràng | C | ✅ Đạt | |
-| 2 | Kế thừa bối cảnh dự án | M | ⚠️ Một phần | Chưa có Data Dictionary, dùng tên trường [GIẢ ĐỊNH] |
+| 1 | Scope rõ ràng | C | Đạt | |
+| 2 | Kế thừa bối cảnh dự án | M | Một phần | Chưa có Data Dictionary, dùng tên trường [GIẢ ĐỊNH] |
 | ... | | | | |
-| 12 | Exception vượt định mức | C | ❌ Chưa đạt | Chờ KH xác nhận hành vi vượt Credit Limit (Open Issue #2) |
+| 12 | Exception vượt định mức | C | Chưa đạt | Chờ KH xác nhận hành vi vượt Credit Limit (Open Issue #2) |
 
 **Độ dài:** <n> dòng / giới hạn <250|300|200>
-**Tổng hợp:** Đạt x/20 · Một phần y · Chưa đạt z · N/A w
-**Kết luận:** Sẵn sàng bàn giao / Cần bổ sung trước khi bàn giao (còn mục [C] chưa đạt)
+**Tổng hợp:** Đạt x/<số mục áp dụng> · Một phần y (chờ Key User: #…; do tài liệu: #…) · Chưa đạt z · N/A w
+**Kết luận:** Sẵn sàng bàn giao / Chờ Key User chốt (nội dung đã đủ, chỉ còn TBD chờ trả lời) / Cần bổ sung trước khi bàn giao (còn lỗi do tài liệu ở mục [C])
 ```

@@ -1,6 +1,6 @@
 # [CR-<YYYY>-<NNN>] <Tên thay đổi ngắn gọn>
 
-> Hướng dẫn: Không xóa mục; mục không áp dụng ghi `N/A – <lý do>`. Tách bạch **Sự thật** (có nguồn) / **Suy luận** / **Giả định**. Ghi nhận mâu thuẫn, không làm "mượt" đi.
+> Hướng dẫn: Không xóa **mục** (tiêu đề); mục không áp dụng ghi `N/A – <lý do>`. **Hàng mẫu** trong bảng không áp dụng (VD phân hệ không bị ảnh hưởng ở 2.1) được xóa và gộp thành một dòng "Các phân hệ khác: Không ảnh hưởng". Tách bạch **Sự thật** (có nguồn) / **Suy luận** / **Giả định**. Ghi nhận mâu thuẫn, không làm "mượt" đi.
 > Đối chiếu kiểm soát của phân hệ liên quan khi đánh giá tác động (`references/erp-controls.md`, `erp-controls-o2c.md`, `erp-controls-modules.md` — xem SKILL.md mục 2).
 
 ## 0. Thông tin CR
@@ -17,13 +17,21 @@
 | Kết luận Fit-Gap | Fit / Fit – Config / Fit – Process Change / Gap – Extension / Gap – Customize |
 | Trạng thái CR | Mới / Đang phân tích / Chờ duyệt / Đã duyệt / Từ chối / Hoãn |
 | Tài liệu đối chiếu | <Danh sách file dự án đã đọc: Data Dictionary, SRS, WF…; file chưa đọc được ghi rõ> |
+| Phiên bản tài liệu | v0.1 – <ngày> – <người soạn> – Bản đầu |
 
 ## 1. Mô tả thay đổi
 
 ### 1.1. Vấn đề / Nhu cầu nghiệp vụ
 <Vấn đề hiện tại gây ra hậu quả gì (định lượng nếu được: thời gian, tiền, lỗi/tháng). Ai bị ảnh hưởng.>
 
-### 1.2. As-Is vs To-Be
+### 1.2. Phạm vi
+
+| | Nội dung |
+|---|---|
+| Trong phạm vi | <Chứng từ, màn hình, nhóm vật tư/khách hàng, đơn vị/chi nhánh áp dụng> |
+| Ngoài phạm vi | <Những gì CR không thay đổi, dễ bị hiểu nhầm là có> |
+
+### 1.3. As-Is vs To-Be
 
 | Khía cạnh | As-Is (Hiện tại) | To-Be (Đề xuất) | Tài liệu gốc tham chiếu |
 |---|---|---|---|
@@ -33,7 +41,7 @@
 | Trạng thái chứng từ | | | |
 | Báo cáo / Form in | | | |
 
-### 1.3. Đánh giá Standard First
+### 1.4. Đánh giá Standard First
 | Phương án | Mô tả | Đáp ứng | Ưu / Nhược |
 |---|---|---|---|
 | A. Cấu hình chuẩn | | Đủ / Một phần / Không | |
@@ -92,9 +100,24 @@ Mức tác động: **Cao** / **Trung bình** / **Thấp** / **Không**.
 | | | | |
 
 ## 3. Đặc tả thay đổi chi tiết
-<Mô tả chi tiết thay đổi: trường mới, BR mới/sửa, luồng mới (dùng cấu trúc `templates/srs-uc-template.md` cho phần thay đổi), sơ đồ Mermaid nếu đổi quy trình.>
+<Chỉ đặc tả **phần thay đổi**, theo cấu trúc `templates/srs-uc-template.md`. CR đổi logic/màn hình bắt buộc có đủ 3.2–3.4; CR chỉ đổi báo cáo/form in thì 3.3–3.4 ghi N/A. Sơ đồ Mermaid chỉ khi đổi quy trình (có thể thay bằng bảng chuyển trạng thái nếu cần gọn).>
 
-### 3.1. Acceptance Criteria
+### 3.2. Business Rules mới / sửa
+
+| Mã BR | Mới / Sửa (mã cũ) | Điều kiện | Hành động của hệ thống | Kết quả mong đợi |
+|---|---|---|---|---|
+| | | | | |
+
+### 3.3. Trạng thái & khóa sửa
+<Trạng thái nào bị ảnh hưởng; chuyển trạng thái mới/bị cấm; trường nào khóa ở trạng thái nào (đối chiếu `erp-controls.md` mục 4).>
+
+### 3.4. Thông báo & ngoại lệ
+
+| Nút / Xử lý | Trigger (gồm: đồng thời, rớt mạng/bấm 2 lần, vượt định mức) | Mã thông báo (mỗi mã một điều kiện) | Trạng thái cuối |
+|---|---|---|---|
+| | | | |
+
+### 3.5. Acceptance Criteria
 
 | Mã AC | Loại | Given | When | Then |
 |---|---|---|---|---|

@@ -1,18 +1,20 @@
 # [FITGAP-<MODULE>-<NN>] Phân tích Fit-Gap — <Phạm vi, VD: Quy trình Mua hàng P2P>
 
 > Hướng dẫn: Mỗi dòng = 1 yêu cầu nghiệp vụ, phải có **nguồn**. Kết luận theo 5 mức Standard First (SKILL.md mục 1.1). Không kết luận "Gap – Customize" khi chưa ghi rõ vì sao các mức 1–4 không đáp ứng.
-> Phần nào chưa xác nhận với hệ thống thật (chưa demo/chưa đọc tài liệu sản phẩm) → ghi `[CẦN XÁC NHẬN]` ở cột Chức năng chuẩn.
+> Phần nào chưa xác nhận với hệ thống thật (chưa demo/chưa đọc tài liệu sản phẩm) → ghi `[CẦN XÁC NHẬN]` ở cột Chức năng chuẩn. Chưa biết ERP/phiên bản → vẫn chọn một mức, ghi **kết luận tạm kèm phương án dự phòng** (VD "Fit – Config; nếu không có tham số → Gap – Extension, +2–3 MD") và đưa "Xác định ERP/phiên bản" thành Open Issue đầu tiên.
+> Yêu cầu nhận qua chat/email → ghi nguồn "Trao đổi ngày <dd/mm/yyyy>". Thay đổi thao tác đi kèm một yêu cầu Fit – Config cũng ghi ở mục 4. Mã yêu cầu dùng `FR-<MODULE>-<NNN>`, mã Gap dùng `GAP-<NN>` (ngoại suy theo phong cách dự án nếu đã có). Ưu tiên theo MoSCoW: Must / Should / Could / Won't.
 
 ## 0. Thông tin
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Hệ thống ERP / Phiên bản | <VD: Odoo 18 / SAP S/4HANA 2023 / ERP nội bộ> |
-| Phạm vi quy trình | |
+| Phạm vi | **Trong:** <quy trình, kho/chi nhánh, nhóm vật tư> · **Ngoài:** <những gì không đánh giá> |
 | Nguồn yêu cầu | <BRD, biên bản workshop ngày…, khảo sát As-Is> |
 | Người phân tích / Ngày | |
 | Người xác nhận (Key User) | |
 | Tài liệu đối chiếu | <Danh sách file dự án đã đọc: Data Dictionary, SRS, WF…; file chưa đọc được ghi rõ> |
+| Phiên bản tài liệu | v0.1 – <ngày> – <người soạn> – Bản đầu |
 
 ## 1. Tổng hợp kết quả
 
@@ -73,4 +75,4 @@ Mỗi Gap (Extension / Customize) một mục:
 | TBD-1 | | | | |
 
 ## 7. Kết quả tự kiểm QA
-<Áp dụng các điểm #1–4, #18 của `references/qa-checklist.md`; các điểm về luồng UC ghi N/A.>
+<Chấm theo bảng **Áp dụng theo loại tài liệu** của `references/qa-checklist.md` (Fit-Gap: #1–3, #18, #20); các mục khác ghi N/A.>

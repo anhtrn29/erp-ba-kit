@@ -14,7 +14,7 @@
 
 ## 1. Kết luận
 
-**Trạng thái:** ✅ Sẵn sàng bàn giao / ⚠️ Sẵn sàng sau khi sửa lỗi Major / ❌ Chưa sẵn sàng (còn lỗi Critical)
+**Trạng thái:** Sẵn sàng bàn giao / Sẵn sàng sau khi sửa lỗi Major / Chưa sẵn sàng (còn lỗi Critical)
 
 | Mức | Số phát hiện |
 |---|---|
@@ -28,7 +28,7 @@
 
 | # | Điểm kiểm tra | Mức | Kết quả | Ghi chú / Mã phát hiện |
 |---|---|---|---|---|
-| 1 | Scope rõ ràng | C | ✅ / ⚠️ / ❌ / N/A | |
+| 1 | Scope rõ ràng | C | Đạt / Một phần / Chưa đạt / N/A | |
 | … | | | | |
 | 20 | Hoàn thiện | m | | |
 

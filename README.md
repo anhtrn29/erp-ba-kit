@@ -2,7 +2,7 @@
 
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Skill_%2B_Agent-orange)](https://claude.com/claude-code)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-0f766e)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.1-0f766e)](CHANGELOG.md)
 [![Output](https://img.shields.io/badge/Output-Vietnamese_Markdown_%2F_Word-green)](#1-what-the-kit-does)
 [![Controls](https://img.shields.io/badge/ERP_controls-170%2B-purple)](#2-module-coverage)
 
@@ -211,6 +211,7 @@ skills/erp-ba-kit/
 - Modules outside Order & Material Management only have condensed controls.
 - Vietnamese regulations are not updated automatically: always confirm with the chief accountant, HR or an advisor.
 - Project documents are sent to Claude for processing: follow your company's AI usage policy.
+- Word conversion runs through Microsoft Word and is slow on large files (about 1–3 minutes for a 30-page document). Let it finish; close the files in Word first.
 
 ## Acknowledgements
 

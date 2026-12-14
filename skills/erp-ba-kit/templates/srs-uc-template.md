@@ -163,12 +163,12 @@ Tại bước **N** của Luồng chính, nếu <điều kiện>:
 
 | Hành động \ Vai trò | <Vai trò 1> | <Vai trò 2> | <Vai trò 3> | Phạm vi dữ liệu |
 |---|---|---|---|---|
-| Xem | ✔ | ✔ | ✔ | Theo chi nhánh |
-| Tạo / Sửa (DRAFT) | ✔ | | | Chứng từ do mình tạo |
-| Gửi duyệt | ✔ | | | |
-| Duyệt / Từ chối | | ✔ | | Theo hạn mức giá trị |
-| Hủy / Short Close | | ✔ | | |
-| In / Xuất file | ✔ | ✔ | ✔ | |
+| Xem | Có | Có | Có | Theo chi nhánh |
+| Tạo / Sửa (DRAFT) | Có | | | Chứng từ do mình tạo |
+| Gửi duyệt | Có | | | |
+| Duyệt / Từ chối | | Có | | Theo hạn mức giá trị |
+| Hủy / Short Close | | Có | | |
+| In / Xuất file | Có | Có | Có | |
 
 > SoD: người tạo ≠ người duyệt. Ghi rõ hạn mức duyệt nếu phân cấp theo giá trị.
 

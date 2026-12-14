@@ -3,6 +3,8 @@
 Tài liệu tham chiếu các chốt chặn (controls) và lỗi kinh điển. Khi viết SRS/UC/CR/WF, rà từng mục liên quan và chuyển thành **Business Rule** hoặc **Exception** cụ thể, có mã và kiểm thử được.
 
 > Ký hiệu mức độ: 🔴 Bắt buộc (thiếu là lỗi nghiêm trọng) · 🟠 Nên có · 🟢 Tùy dự án
+>
+> Tên trạng thái và mã trong file này là minh họa — luôn ánh xạ sang mã đã có của dự án (SKILL.md mục 1.3).
 
 ---
 

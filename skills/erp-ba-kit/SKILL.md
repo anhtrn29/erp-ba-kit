@@ -36,6 +36,8 @@ Với mỗi yêu cầu, đánh giá theo thứ tự ưu tiên sau và ghi rõ k�
 
 ### 1.3. Quy ước mã mặc định (dùng khi dự án chưa có quy ước)
 
+> Tên trạng thái, mã lỗi, mã chứng từ trong các file `references/` và `templates/` (VD `PENDING_APPROVAL`, `ERR-PUR-001`) chỉ là **minh họa**. Dự án đã có quy ước (VD trạng thái tiếng Việt không dấu `CHO_DUYET`, mã lỗi `E-KHO-001`) → **ánh xạ sang mã dự án**, không chép nguyên mã của kit. Dự án có phong cách mã cho một loại (VD lỗi ``E-KHO-``) nhưng chưa có cho loại khác → ngoại suy theo phong cách dự án (``BR-KHO-``, ``E-MUA-``), đánh dấu ``[MỚI]`` và nêu trong Open Issues. Trước khi cấp mã mới, ``Grep`` mã đó trong thư mục tài liệu (kể cả ``draft-*``) để tránh trùng với bản nháp khác; cũng được ``Grep`` tên trạng thái/mã đã dùng trong bản nháp cùng dự án để giữ nhất quán. Chỉ tra mã, không dùng nội dung nghiệp vụ của bản nháp làm nguồn sự thật.
+
 | Đối tượng | Định dạng | Ví dụ |
 |---|---|---|
 | Use Case | `UC-<Module>-<NN>` | UC-PUR-03 |
@@ -64,34 +66,34 @@ Trước khi làm, **luôn** thu thập bối cảnh dự án theo mục 2.0, r�
 | **Phân tích CR** | "CR", "change request", "thay đổi", "impact", "ảnh hưởng", "khách hàng muốn sửa" | `templates/cr-template.md` | `draft-CR-*.md` |
 | **Vẽ / viết Workflow** | "WF", "workflow", "quy trình", "luồng duyệt", "swimlane", "trạng thái", "Mermaid" | `templates/wf-template.md` | `draft-WF-*.md` |
 | **Phân tích Fit-Gap** | "fit-gap", "đáp ứng chuẩn", "có cần customize" | `templates/fitgap-template.md`, mục 1.1 | `draft-FITGAP-*.md` |
-| **Review tài liệu** | "review", "rà soát", "kiểm tra tài liệu" | `templates/review-template.md`, `references/qa-checklist.md` | `draft-REVIEW-*.md` |
+| **Review tài liệu** | "review", "rà soát", "kiểm tra tài liệu" | `templates/review-template.md`, `references/qa-checklist.md`. Tài liệu được review gần như rỗng/sơ khai → nêu ngay ở đầu bản review và hỏi người dùng có muốn viết mới (SRS/UC) không | `draft-REVIEW-*.md` |
 | **Mọi tác vụ (trừ Review), trước bàn giao** | — | `references/qa-checklist.md` | Bảng kết quả tự kiểm ở cuối tài liệu |
 
 **Kiểm soát nghiệp vụ — đọc theo phạm vi tác vụ** (không cần đọc hết):
 
 | Tác vụ liên quan | Đọc |
 |---|---|
-| Mọi tác vụ | `references/erp-controls.md` mục 1 (UoM), 4 (Vòng đời & Audit Trail), 12 (Lỗi kinh điển) |
+| Mọi tác vụ | `references/erp-controls.md` mục 1 (UoM — chỉ khi có vật tư/hàng hóa), 4 (Vòng đời & Audit Trail), 12 (Lỗi kinh điển) |
 | Mua hàng, nhập kho, hóa đơn NCC | `erp-controls.md` mục 2, 9 (Ngân sách, Tỷ giá, MOQ, Ký gửi) |
 | Tồn kho, giá vốn, kiểm kê, điều chuyển, master data | `erp-controls.md` mục 5, 6, 7 |
 | Bán hàng, xuất bán, giữ hàng, công nợ, giá bán | `references/erp-controls-o2c.md` |
 | Hóa đơn, thuế, chứng từ kho in ra | `erp-controls.md` mục 10 (Đặc thù Việt Nam) |
 | Doanh nghiệp xây lắp / M&E: mọi chứng từ vật tư theo công trình | `erp-controls.md` mục 11 (Vật tư công trình) |
 | Kế toán (sổ cái, công nợ, tiền), Nhân sự & Tiền lương, CRM / Hợp đồng, Sản xuất, Tài sản cố định | `references/erp-controls-modules.md` (mục của phân hệ đó + mục 6), **kèm** `erp-controls.md` mục 4, 10 |
-| Phân hệ chưa có trong kit | Mục 4, 12 của `erp-controls.md`; tự phân tích chốt chặn theo cùng cách, đánh dấu `[GIẢ ĐỊNH]` và nêu trong báo cáo rằng kit chưa có bộ kiểm soát riêng cho phân hệ này |
+| Phân hệ hoặc ngành chưa có trong kit (VD dược — GSP, thuốc kiểm soát đặc biệt) | Mục 4, 12 của `erp-controls.md`; tự phân tích chốt chặn theo cùng cách, đánh dấu `[GIẢ ĐỊNH]` và nêu trong báo cáo rằng kit chưa có bộ kiểm soát riêng cho phân hệ này |
 
 Các file khác của kit: `references/erp-controls-modules.md` (kiểm soát rút gọn cho FIN, HRM, CRM, MFG, FA), `references/glossary.md` (thuật ngữ Anh–Việt mặc định), `references/sources.md` (ghi công), `scripts/convert-office.ps1` (chuyển Word/Excel → md/csv — người dùng tự chạy), `scripts/md2docx.ps1` (xuất bản nháp .md → Word .docx — người dùng tự chạy, xem mục 3 bước 7), `hooks/guard-draft-only.js` (hook của agent), `INSTALL.md` (cài đặt, chia sẻ — dành cho người dùng).
 
 ### 2.0. Thu thập bối cảnh dự án
 
-1. `Glob` tài liệu dự án: `**/*.{md,csv,txt,pdf}` (gồm cả `_erp-ba-converted/`). **Bỏ qua các file `draft-*`** — đó là bản nháp AI, không phải nguồn sự thật; chỉ đọc khi người dùng yêu cầu làm tiếp bản nháp đó.
+1. `Glob` tài liệu dự án: `**/*.{md,csv,txt,pdf}` (gồm cả `_erp-ba-converted/`). **Bỏ qua các file `draft-*`** (kể cả `draft-*.docx`) — đó là bản nháp AI, không phải nguồn sự thật; chỉ đọc khi người dùng yêu cầu làm tiếp bản nháp đó. Bỏ qua cả file không phải tài liệu nghiệp vụ (checksum, log, file tạm). Các file bỏ qua không tính vào giới hạn ở bước 4.
 2. `Glob` thêm `**/*.{docx,doc,xlsx,xlsm,xls}`. Không đọc trực tiếp được → đối chiếu `_erp-ba-converted/_index.md`: file nào chưa có trong danh mục thì **dừng lại**, đưa người dùng danh sách và lệnh (PowerShell):
    `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\erp-ba-kit\scripts\convert-office.ps1" -Path "<thư mục dự án>"`
    Nếu đã có bản chuyển đổi, nhắc người dùng chạy lại lệnh trên khi tài liệu gốc đã sửa (script tự bỏ qua file không đổi). Người dùng xác nhận bỏ qua → ghi "Chưa đọc <file>" vào Giả định.
 3. `Grep` thuật ngữ then chốt (mã trạng thái, tên bảng/trường, mã lỗi, mã BR/UC/CR).
 4. `Read` **tối đa ~10 file dự án** liên quan nhất (không tính file của kit): ưu tiên Data Dictionary/Glossary → tài liệu cùng phân hệ/chứng từ → tài liệu được nhắc trong yêu cầu; file lớn đọc theo đoạn tìm bằng `Grep`.
 5. Kế thừa chính xác: thuật ngữ, mã trạng thái, tên trường/bảng, quy ước và dải mã lỗi đã cấp, mã BR/UC/CR, vai trò và phân quyền.
-6. Mâu thuẫn giữa các tài liệu → không tự chọn, ghi vào Open Issues. Không có tài liệu nào → nêu rõ và dùng quy ước mặc định của kit kèm `[GIẢ ĐỊNH]`.
+6. Mâu thuẫn giữa các tài liệu, hoặc giữa bối cảnh dự án và yêu cầu (VD dự án dược nhưng yêu cầu nói vật tư xây dựng) → không tự chọn, ghi **Open Issue đầu tiên** và nêu trong báo cáo; không âm thầm áp bộ kiểm soát của ngành khác. Không có tài liệu nào → nêu rõ và dùng quy ước mặc định của kit kèm `[GIẢ ĐỊNH]`.
 7. Ghi danh sách file đã đọc vào dòng **"Tài liệu đối chiếu"** của mục 0 trong bản nháp.
 
 Hình ảnh/sơ đồ trong Word không được chuyển đổi (chỉ ghi chú vị trí) → sơ đồ quan trọng thì đề nghị người dùng mô tả hoặc cung cấp PDF.
@@ -128,7 +130,7 @@ Chấm QA ở chế độ này: #5 chấm trên bảng Vai trò (vai trò cụ t
 ## 4. Quy chuẩn trình bày
 
 - **Ngắn gọn, không lặp:** mỗi quy tắc viết đầy đủ **một lần** (ở Business Rules); các mục khác chỉ tham chiếu mã. Giới hạn độ dài: xem mục dưới.
-- **Giới hạn độ dài (bắt buộc kiểm):** SRS ≤ 250 dòng, UC ≤ 300, CR ≤ 200, WF ≤ 200 (không tính bảng QA cuối). Vượt → cắt gọn **trước khi tự kiểm QA**, theo thứ tự:
+- **Giới hạn độ dài (bắt buộc kiểm):** SRS ≤ 250 dòng, UC ≤ 300, CR ≤ 200, WF ≤ 200, Fit-Gap ≤ 200, Review ≤ 200 (không tính bảng QA cuối; đếm **mọi dòng**, kể cả dòng trống). Vượt → cắt gọn **trước khi tự kiểm QA**, theo thứ tự:
   1. Xóa câu lặp lại nội dung BR ở Mô tả xử lý, Ngoại lệ, AC, Tóm tắt — chỉ để mã BR.
   2. Gộp ngoại lệ chỉ khác nút bấm vào một dòng; cột "Hướng xử lý" ngắn ≤ 8 từ.
   3. AC giữ ~1 ca/loại (bình thường, biên, không hợp lệ, phân quyền, đồng thời, rớt mạng), bỏ ca trùng ý.
